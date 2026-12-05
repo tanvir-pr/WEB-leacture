@@ -5,12 +5,11 @@ namespace App\Http\Controllers;
 use App\Models\Order;
 use App\Models\Pizza;
 use Illuminate\Support\Facades\DB;
-use Inertia\Inertia;
-use Inertia\Response;
+use Illuminate\View\View;
 
 class GraphController extends Controller
 {
-    public function index(): Response
+    public function index(): View
     {
         $byCategory = Pizza::query()
             ->select('categoryname', DB::raw('COUNT(*) as total'))
@@ -20,7 +19,8 @@ class GraphController extends Controller
             ->map(fn ($row) => [
                 'label' => $row->categoryname,
                 'value' => (int) $row->total,
-            ]);
+            ])
+            ->values();
 
         $ordersByPizza = Order::query()
             ->select('pizzaname', DB::raw('SUM(amount) as total'))
@@ -31,9 +31,10 @@ class GraphController extends Controller
             ->map(fn ($row) => [
                 'label' => $row->pizzaname,
                 'value' => (int) $row->total,
-            ]);
+            ])
+            ->values();
 
-        return Inertia::render('graph', [
+        return view('graph', [
             'byCategory' => $byCategory,
             'ordersByPizza' => $ordersByPizza,
         ]);

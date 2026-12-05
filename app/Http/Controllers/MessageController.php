@@ -3,27 +3,16 @@
 namespace App\Http\Controllers;
 
 use App\Models\ContactMessage;
-use Inertia\Inertia;
-use Inertia\Response;
+use Illuminate\View\View;
 
 class MessageController extends Controller
 {
-    public function index(): Response
+    public function index(): View
     {
-        $messages = ContactMessage::query()
-            ->orderByDesc('created_at')
-            ->get()
-            ->map(fn (ContactMessage $message) => [
-                'id' => $message->id,
-                'name' => $message->name,
-                'email' => $message->email,
-                'subject' => $message->subject,
-                'body' => $message->body,
-                'sent_at' => $message->created_at?->format('Y-m-d H:i:s'),
-            ]);
-
-        return Inertia::render('messages', [
-            'messages' => $messages,
+        return view('messages', [
+            'messages' => ContactMessage::query()
+                ->orderByDesc('created_at')
+                ->get(),
         ]);
     }
 }

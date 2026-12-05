@@ -1,6 +1,6 @@
 # WEB-leacture — Web Programming II Homework (Laravel)
 
-Laravel + React (Inertia) Auth starter. Theme database: **02-Pizza** (MySQL).
+Laravel Auth starter further developed with **Blade views** (AUTHENTICATION chapter style). Theme database: **02-Pizza** (MySQL).
 
 ## Team split
 

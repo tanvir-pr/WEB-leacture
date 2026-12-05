@@ -1,6 +1,6 @@
 # Web Programming II — Lecture Homework Documentation
 
-**Project:** Pizza Palace (Laravel + React/Inertia)  
+**Project:** Pizza Palace (Laravel Auth starter + Blade views)  
 **GitHub:** https://github.com/tanvir-pr/WEB-leacture  
 **Database theme:** 02-Pizza (MySQL)
 
@@ -51,43 +51,44 @@ Add screenshots locally when running `php artisan serve`:
 
 ### Free responsive theme (2p)
 - Custom responsive **Pizza Palace** layout (HTML5UP-inspired dark amber theme)
-- Files: `resources/js/layouts/site-layout.tsx`, `resources/css/app.css`, `resources/js/pages/home.tsx`
-- Creators Name + Neptun on every page footer via shared Inertia props
+- Blade Dynamic layout: `resources/views/components/mainpage.blade.php` + `public/css/style.css`
+- Creators Name + Neptun on every page footer in the Blade component
 
-### Authentication + roles (2p, Mandatory)
-- Laravel Fortify Auth (React starter): register / login / logout
+### Authentication + roles (2p, Mandatory) — further developed from AUTH chapter
+- Laravel Fortify Auth (starter): register / login / logout
 - Roles: guest (visitor), `registered`, `admin`
 - Migration: `2026_03_22_000001_add_role_to_users_table.php`
 - Middleware: `App\Http\Middleware\EnsureUserRole`
-- Menus in `site-layout.tsx`
+- Blade menu with `Auth::check()` / role logic: `resources/views/header.blade.php`
+- AUTH chapter Blade pages: `introduction.blade.php`, `user.blade.php`, `admin.blade.php` + `AdminController`
 
 ### Mainpage (1p)
-- `resources/js/pages/home.tsx`
+- `resources/views/home.blade.php`
 
 ### Database menu (3p)
 - 3 tables: `categories`, `pizzas`, `orders`
 - Migrations + `PizzaSeeder` + Eloquent models
-- Page: `DatabaseController` + `resources/js/pages/database.tsx`
+- Page: `DatabaseController` + `resources/views/database.blade.php`
 
 ### Contact (2p) — Tariqul
 - `ContactController`, `StoreContactMessageRequest` (server validation)
 - Saves to `contact_messages`
-- UI: `resources/js/pages/contact.tsx`
+- UI: `resources/views/contact.blade.php`
 
 ### Messages (2p) — Tariqul
-- `MessageController` — `orderByDesc('created_at')`, shows `sent_at`
+- `MessageController` — `orderByDesc('created_at')`, shows send time
 - Auth-only route in `routes/web.php`
-- UI: `resources/js/pages/messages.tsx`
+- UI: `resources/views/messages.blade.php`
 
 ### Graph (3p) — Tariqul
-- Chart.js via `chart.js` + `react-chartjs-2`
+- Chart.js via CDN in Blade
 - `GraphController` aggregates pizza categories & top orders
-- UI: `resources/js/pages/graph.tsx`
+- UI: `resources/views/graph.blade.php`
 
 ### CRUD (3p) — Tariqul
 - Admin-only resource for **pizzas** table
-- `PizzaCrudController` — create, read, update, delete
-- UI: `resources/js/pages/crud.tsx`
+- `PizzaCrudController` — create, read, update, delete (Blade forms + `@method`)
+- UI: `resources/views/crud/index.blade.php`, `resources/views/crud/edit.blade.php`
 
 ### Hosting (2p, Mandatory)
 - Follow course docs (InfinityFree / nethely)
@@ -122,5 +123,7 @@ Test users after seed:
 
 ---
 
-## 5. Dynamic layout
-Shared `SiteLayout` component wraps Mainpage, Database, Contact, Graph, Messages, CRUD — one nav + one footer (component-based dynamic layout).
+## 5. Dynamic layout (AUTHENTICATION chapter style)
+Blade component `resources/views/components/mainpage.blade.php` + `@include('header')` wraps
+Mainpage, Introduction, Database, Contact, Graph, Messages, User, Admin, CRUD —
+one nav + one footer (Layouts Using Components, as in the lecture).

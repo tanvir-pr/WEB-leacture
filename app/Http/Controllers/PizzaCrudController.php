@@ -6,33 +6,36 @@ use App\Models\Category;
 use App\Models\Pizza;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Inertia\Inertia;
-use Inertia\Response;
+use Illuminate\View\View;
 
 class PizzaCrudController extends Controller
 {
-    public function index(): Response
+    public function index(): View
     {
-        return Inertia::render('crud', [
+        return view('crud.index', [
             'pizzas' => Pizza::query()->orderBy('pname')->get(),
+            'categories' => Category::query()->orderBy('cname')->pluck('cname'),
+        ]);
+    }
+
+    public function edit(Pizza $pizza): View
+    {
+        return view('crud.edit', [
+            'pizza' => $pizza,
             'categories' => Category::query()->orderBy('cname')->pluck('cname'),
         ]);
     }
 
     public function store(Request $request): RedirectResponse
     {
-        $data = $this->validated($request);
-
-        Pizza::query()->create($data);
+        Pizza::query()->create($this->validated($request));
 
         return redirect()->route('crud.index')->with('success', 'Pizza created.');
     }
 
     public function update(Request $request, Pizza $pizza): RedirectResponse
     {
-        $data = $this->validated($request, $pizza->id);
-
-        $pizza->update($data);
+        $pizza->update($this->validated($request, $pizza->id));
 
         return redirect()->route('crud.index')->with('success', 'Pizza updated.');
     }
